@@ -1,0 +1,115 @@
+% Disclaimer: This is NOT an Official Letter head template
+% I try to follow this: https://www.yumpu.com/la/document/read/8563747/413-letterhead-nus-corporate-masthead
+% Some differences remained. 
+\documentclass[10pt,a4paper]{letter}
+\usepackage{graphicx}% For logo (logo copyright belong to NUS)
+\usepackage{hyperref}
+\hypersetup{
+    colorlinks=true,
+    urlcolor=blue,
+    pdfborderstyle={/S/U/W 1}
+}
+
+\usepackage{fancyhdr}
+\usepackage[left=25mm, right=20mm, top=10mm, bottom=15mm]{geometry}
+\usepackage{calc}
+\usepackage{color}
+\usepackage{xcolor}
+\definecolor{NUS-Orange}{HTML}{EF7C00}
+\definecolor{NUS-Blue}{HTML}{003D7C}
+\usepackage[base]{babel}
+
+% replace these info for sender and recipient
+\newcommand{\senderFaculty}{Faculty of Foo}
+\newcommand{\senderDepartment}{Department of Bar}
+\newcommand{\senderSignature}{John Doe}
+\newcommand{\senderFullName}{Johndoe the Sender}
+\newcommand{\senderPosition}{Your Position/Designation}
+\newcommand{\senderEmail}{yourID@nus.edu.sg}
+\newcommand{\recipientName}{Janedoe the Recipient}
+\newcommand{\recipientFirstName}{Janedoe}
+\newcommand{\recipientEntity}{Recipient Entity}
+\newcommand{\recipientAddress}{Recipient Address}
+\newcommand{\thisDate}{\today}  % replace \today with a specific date if needed
+
+
+\usepackage{lipsum}% The lipsum package provides dummy text
+
+\usepackage{fontspec}
+%\setmainfont{PT Serif}
+\setsansfont{Roboto}  % tired of trying to use Frutiger
+\newfontfamily\robotoeight[Scale=0.8]{Roboto}
+\newfontfamily\robototen[Scale=1.0]{Roboto}
+\newfontfamily\robototwelve[Scale=1.2]{Roboto}
+
+\usepackage{calligra}
+\usepackage{pbsi}  % for signature
+\usepackage[T1]{fontenc}
+%\usepackage[default,light,bold]{sourceserifpro}
+\setmainfont{Garamond Libre}
+
+\renewcommand{\headrulewidth}{0pt}
+\setlength{\headheight}{27mm} 
+
+\fancypagestyle{firstpage}{%
+    \fancyhf{}%
+    \fancyhead[L]{\colorbox{NUS-Orange}{\parbox[b][\headheight-\baselineskip]{\headwidth}{\color{white}\vspace{12mm}\hspace*{24mm}
+    {\textbf{\robototen \senderFaculty}}\\
+    \hspace*{25mm}{\robotoeight \senderDepartment}\vfil}}}%
+    \fancyhead[R]{\vspace{-5mm}\includegraphics[height = 2.5cm]{logo/nus-logo-orange-b-horizontal.png}\hspace*{25mm}}%
+}%
+\fancypagestyle{empty}{%
+    \fancyhf{}%
+    \fancyhead[L]{\colorbox{NUS-Orange}{\parbox[b][\headheight-\baselineskip]{\headwidth}{\color{white}\vspace{12mm}\hspace*{24mm}
+    {\textbf{\robototen \senderFaculty}}\\
+    \hspace*{25mm}{\robotoeight \senderDepartment}\vfil}}}%
+    \fancyhead[R]{\vspace{-5mm}\includegraphics[height = 2.5cm]{logo/nus-logo-orange-b-horizontal.png}\hspace*{25mm}}%
+}%
+\fancypagestyle{plain}{%
+    \fancyhf{}%
+    \fancyhead[L]{\colorbox{NUS-Orange}{\parbox[b][\headheight-\baselineskip]{\headwidth}{\color{white}\vspace{12mm}\hspace*{24mm}
+    {\textbf{\robototen \senderFaculty}}\\
+    \hspace*{25mm}{\robotoeight \senderDepartment}\vfil}}}%
+    \fancyhead[R]{\vspace{-5mm}\includegraphics[height = 2.5cm]{logo/nus-logo-orange-b-horizontal.png}\hspace*{25mm}}%
+}
+
+
+
+\setlength{\fboxsep}{0pt}
+\geometry{top = 35mm, headheight = 35mm}
+\fancyhfoffset[L]{\oddsidemargin + \hoffset + 1in}
+\fancyhfoffset[R]{\evensidemargin + \marginparwidth - \marginparsep}
+
+
+\pagestyle{plain}
+\begin{document}
+\date{\begin{flushleft}\thisDate\end{flushleft}}
+\begin{letter}{
+    \recipientName \\
+    \recipientEntity \\
+    \recipientAddress \\
+}%
+
+\vspace*{-19mm} % adjust as needed
+% if recipient name is not known
+% \opening{To whom it may concern,}\hfil
+% if recipient name is known
+\opening{Dear \recipientFirstName,}\hfil
+% comment out \hfil for reducing space  
+
+\lipsum[1-10]  % comment out this line and replace with your letter text
+\vfill  % \vfill is to push the sign-off to the bottom of the curent page
+
+Sincerely,
+
+\begin{Large}
+\bsifamily
+\senderSignature
+\end{Large}
+
+\senderFullName \\ % if needed 
+\senderPosition \\ 
+Email: \href{mailto:\senderEmail}{\senderEmail}
+
+\end{letter}%
+\end{document}%
